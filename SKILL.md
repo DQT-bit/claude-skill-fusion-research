@@ -1,18 +1,19 @@
 ---
-name: fusion-research
+name: sansheng
 description: |
-  fusion-research——把 OpenRouter Fusion API 的"panel + judge + 综合"多模型协作思路映射到 Claude Code 原生 Agent tool。
+  三省（sansheng）——多 Agent 并行调研工坊。把 OpenRouter Fusion API 的"panel + judge + 综合"多模型协作思路映射到 Claude Code 原生 Agent tool。
+  名字典故：曾子"吾日三省吾身"（独立反思）+ 三省六部（多部独立议事综合决策），三 = 推荐的 sub-agent 数。
   方法论：spawn N 个 sub-agent 从互补角度并行调研 → 主 agent 做 Judge 交叉评审（标共识/分歧/缺口/独特观点）→ 综合输出敢下判断的结论。
   当用户需要做"开放性研究、对比、评审、选型、风险盘点、跨领域调研"时使用。最终产出一份带共识/分歧/缺口标记的综合判断，以及可立即落地的下一步。
-  触发词包括但不限于：研究下 X、对比 X 和 Y、评审这个方案、X 的选型建议、X 有哪些风险、分析下 X、调研一下 X、X 和 Y 哪个更适合 Z、帮我看看 X 怎么选、X 方案有什么坑。
+  触发词包括但不限于：研究下 X、对比 X 和 Y、评审这个方案、X 的选型建议、X 有哪些风险、分析下 X、调研一下 X、X 和 Y 哪个更适合 Z、帮我看看 X 怎么选、X 方案有什么坑、三省一下 X、让三省看看。
   即使用户只是丢一个开放性问题"应该 A 还是 B"、或要"全面看一下 X"，只要任务有多个合理答案、需要多视角综合，都应该触发。
   不要用于答案唯一的任务（bug 已定位、格式转换、单函数实现、删除冗余代码）；不要用于用户在线等结果的实时迭代场景（spawn + 综合至少要 1-2 分钟）；不要用于单页 web 查询能搞定的轻量问题。
 ---
 
-# fusion-research | 多 Agent 并行调研工坊
+# 三省 | 多 Agent 并行调研工坊
 
 > **工坊规矩**
-> Fusion 不是堆人头，是堆视角。OpenRouter 在 DRACO benchmark 上证明：Opus×3 + Opus judge 比 Opus 单跑高 **+6.7pp**，**提升的 3/4 来自"综合"环节本身，1/4 才来自模型多样性**。意味着 sub-agent 即便都是 Claude 家族也能拿大头收益。但 Judge 阶段如果只投票多数赢，就把最值钱的产物（少数派的"我不知道"）扔了。
+> 「吾日三省吾身」——独立反思三遍胜过一遍想透。OpenRouter 在 DRACO benchmark 上把这事坐实了：Opus×3 + Opus judge 比 Opus 单跑高 **+6.7pp**，**提升的 3/4 来自"综合"环节本身，1/4 才来自模型多样性**。意味着 sub-agent 即便都是 Claude 家族也能拿大头收益。但 Judge 阶段如果只投票多数赢，就把最值钱的产物（少数派的"我不知道"）扔了。
 
 参考：<https://openrouter.ai/blog/announcements/fusion-beats-frontier/>
 

@@ -1,21 +1,31 @@
 <div align="center">
 
-# fusion-research
+# 三省 · sansheng
 
-> 把 [OpenRouter Fusion API](https://openrouter.ai/blog/announcements/fusion-beats-frontier/) 的"panel + judge + 综合"协作思路，搬进 Claude Code 原生 `Agent` tool。
+> 「吾日三省吾身」—— 把 [OpenRouter Fusion API](https://openrouter.ai/blog/announcements/fusion-beats-frontier/) 的"panel + judge + 综合"协作思路，搬进 Claude Code 原生 `Agent` tool。
 
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-fusion--research-blueviolet)](./SKILL.md)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-%E4%B8%89%E7%9C%81%20sansheng-blueviolet)](./SKILL.md)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-orange)](https://docs.claude.com/en/docs/claude-code/overview)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![灵感来自鲁班](https://img.shields.io/badge/%E6%96%B9%E6%B3%95%E8%AE%BA-%E9%B2%81%E7%8F%AD%20Skill-green)](https://github.com/LearnPrompt/luban-skill)
 
-**3 个 sub-agent 并行调研 + 主 agent 做 Judge 综合，关键是不让多数票淹没少数派的"我不知道"。**
+**3 个 sub-agent 各省其身、各议其事，主 agent 综合时不让多数票淹没少数派的"我不知道"。**
 
-[安装](#安装) · [它解决什么问题](#它解决什么问题) · [五个动作](#五个动作) · [触发方式](#触发方式) · [实测案例](./examples/openrouter-fusion-research.md)
+[安装](#安装) · [名字典故](#名字典故) · [它解决什么问题](#它解决什么问题) · [五个动作](#五个动作) · [触发方式](#触发方式) · [实测案例](./examples/openrouter-fusion-research.md)
 
 </div>
 
 ---
+
+## 名字典故
+
+**三省**（sān xǐng / sān shěng）—— 双关：
+
+- **三省吾身**（曾子，《论语·学而》）："吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？" → **独立反思**
+- **三省六部**（隋唐官制）：中书省、门下省、尚书省，三个独立机构议事综合决策 → **多视角议政**
+- 「三」恰好 = 这个 skill 推荐的 sub-agent 数
+
+一个名字三层意思：独立反思、多部议政、3 个 agent。比 "fusion-research" 中国味浓也更好记。
 
 ## 它解决什么问题
 
@@ -44,9 +54,9 @@ OpenRouter [DRACO benchmark](https://openrouter.ai/blog/announcements/fusion-bea
 | 动作 | 干什么 | 一句狠话 |
 |---|---|---|
 | **拆角度** | 把问题拆 3 个互补维度（异质 > 同质） | 三个都拍"成本"等于没拆 |
-| **并行 panel** | 同条消息里 spawn 3 个 sub-agent | 串行 spawn 就是花三倍时间装样子 |
-| **Judge 评审** | 标共识 / 分歧 / 缺口 / 独特观点 | 多数票淹没少数派的"我不知道"是最大浪费 |
-| **综合输出** | 一句话敢下判断 + 老实标注待核实 | "看情况"是这个 skill 的最大失败模式 |
+| **并行三省** | 同条消息里 spawn 3 个 sub-agent | 串行 spawn 就是花三倍时间装样子 |
+| **Judge 议政** | 标共识 / 分歧 / 缺口 / 独特观点 | 多数票淹没少数派的"我不知道"是最大浪费 |
+| **综合定夺** | 一句话敢下判断 + 老实标注待核实 | "看情况"是这个 skill 的最大失败模式 |
 | **元观察**（可选） | 反思"这次得到了什么单跑拿不到的东西" | 给用户校准信号 |
 
 ## 安装
@@ -55,7 +65,7 @@ OpenRouter [DRACO benchmark](https://openrouter.ai/blog/announcements/fusion-bea
 
 ```bash
 cd ~/.claude/skills
-git clone https://github.com/DQT-bit/claude-skill-fusion-research.git fusion-research
+git clone https://github.com/DQT-bit/claude-skill-sansheng.git sansheng
 ```
 
 Claude Code 新会话自动发现。验证：
@@ -70,6 +80,7 @@ Claude Code 新会话自动发现。验证：
 - 「研究下 X」/「对比 X 和 Y」/「评审这个方案」
 - 「X 的选型建议」/「X 有哪些风险」/「分析下 X」
 - 「调研一下 X」/「X 和 Y 哪个更适合 Z」/「X 方案有什么坑」
+- 「**三省一下 X**」/「**让三省看看**」（直呼其名）
 
 ## 不要触发
 
@@ -83,6 +94,15 @@ Claude Code 新会话自动发现。验证：
 
 [examples/openrouter-fusion-research.md](./examples/openrouter-fusion-research.md) —— 会话里现场跑过一次"OpenRouter Fusion API 在 Claude Code 工作流里何时值得用"，含 3 个 sub-agent 完整 trace、token 数、Judge 阶段如何保留少数派"我不知道"的全过程。
 
+## 历史与名字变迁
+
+| 名字 | 阶段 |
+|---|---|
+| `fusion-research` | v0.1 / v0.2 初版（直译 OpenRouter Fusion） |
+| **`sansheng` / 三省** | v0.4 及以后（用户反馈"取个有个性的名字"后定名） |
+
+旧 GitHub URL `claude-skill-fusion-research` GitHub 会自动 301 redirect 到这里，已有的克隆 / 书签不破。
+
 ## 方法论致谢
 
 - [鲁班 Skill](https://github.com/LearnPrompt/luban-skill) by [@卡尔](https://github.com/LearnPrompt) —— 验料、五步法、"实测表现权重最高"等核心打磨原则
@@ -91,7 +111,7 @@ Claude Code 新会话自动发现。验证：
 
 ## 姊妹 skill
 
-- [wechat-read](https://github.com/DQT-bit/claude-skill-wechat-read) —— 读 `mp.weixin.qq.com` 公众号文章的稳定姿势
+- [微读 · weidu](https://github.com/DQT-bit/claude-skill-weidu) —— 读 `mp.weixin.qq.com` 公众号文章的稳定姿势
 
 ## License
 
