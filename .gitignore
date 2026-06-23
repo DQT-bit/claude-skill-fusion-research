@@ -5,3 +5,6 @@ Thumbs.db
 .idea/
 __pycache__/
 *.pyc
+
+# Obsidian 卡片的临时浏览器预览（一次性产物，非 skill 本体）
+examples/obsidian-cards/preview.html

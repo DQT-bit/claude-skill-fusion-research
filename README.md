@@ -49,7 +49,7 @@ OpenRouter [DRACO benchmark](https://openrouter.ai/blog/announcements/fusion-bea
 
 提升的 **3/4 来自"综合"环节本身，1/4 才来自模型多样性**——意味着同质 sub-agent 也能拿大头收益，不用额外掏钱调 OpenRouter。
 
-## 五个动作
+## 六个动作
 
 | 动作 | 干什么 | 一句狠话 |
 |---|---|---|
@@ -58,6 +58,15 @@ OpenRouter [DRACO benchmark](https://openrouter.ai/blog/announcements/fusion-bea
 | **Judge 议政** | 标共识 / 分歧 / 缺口 / 独特观点 | 多数票淹没少数派的"我不知道"是最大浪费 |
 | **综合定夺** | 一句话敢下判断 + 老实标注待核实 | "看情况"是这个 skill 的最大失败模式 |
 | **元观察**（可选） | 反思"这次得到了什么单跑拿不到的东西" | 给用户校准信号 |
+| **落 Obsidian 卡** | 综合完写一张知识卡到 vault | 调研一散就废，沉到 vault 才是知识 |
+
+### Obsidian 知识卡
+
+综合输出之后，自动写一张结构化 `.md` 到你的 vault（默认 `~/Documents/Obsidian/三省研究/`），带 frontmatter（type/date/topic/tags/sources/sub_agents）+ 共识/分歧/缺口/独特发现/下一步/元观察 + `[[相关]]` 占位让你在 Obsidian 里手连。
+
+- 想换 vault 路径：在主对话里告诉 Claude 一次就行（"我的 vault 在 D:\Notes，以后三省卡写那"）
+- 不想要：跟 Claude 说"这次不写卡"
+- 看长啥样：[`examples/obsidian-cards/2026-06-16-openrouter-fusion-何时值得用.md`](./examples/obsidian-cards/2026-06-16-openrouter-fusion-何时值得用.md)（用 Obsidian 打开看 graph）
 
 ## 安装
 
